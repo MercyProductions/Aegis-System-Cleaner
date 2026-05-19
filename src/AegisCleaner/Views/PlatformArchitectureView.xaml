@@ -1,0 +1,14 @@
+<UserControl x:Class="AegisCleaner.Views.PlatformArchitectureView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DataGrid ItemsSource="{Binding Modules}">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="System" Binding="{Binding System}" Width="180" />
+            <DataGridTextColumn Header="Assembly" Binding="{Binding Assembly}" Width="170" />
+            <DataGridTextColumn Header="Responsibility" Binding="{Binding Responsibility}" Width="*" />
+            <DataGridTextColumn Header="Events" Binding="{Binding EventPrefix}" Width="100" />
+            <DataGridTextColumn Header="Boundary" Binding="{Binding BoundaryStatus}" Width="190" />
+            <DataGridTextColumn Header="Policy" Binding="{Binding StabilityPolicy}" Width="270" />
+        </DataGrid.Columns>
+    </DataGrid>
+</UserControl>

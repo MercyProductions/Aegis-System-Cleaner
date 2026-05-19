@@ -1,0 +1,13 @@
+<UserControl x:Class="AegisCleaner.Views.UnifiedDataLayerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DataGrid ItemsSource="{Binding Stores}">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Store" Binding="{Binding Store}" Width="230" />
+            <DataGridTextColumn Header="Purpose" Binding="{Binding Purpose}" Width="*" />
+            <DataGridTextColumn Header="Schema" Binding="{Binding Schema}" Width="100" />
+            <DataGridTextColumn Header="Migration" Binding="{Binding MigrationStatus}" Width="190" />
+            <DataGridTextColumn Header="Retention" Binding="{Binding RetentionPolicy}" Width="180" />
+        </DataGrid.Columns>
+    </DataGrid>
+</UserControl>

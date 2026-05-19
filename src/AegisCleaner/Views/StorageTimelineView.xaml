@@ -1,0 +1,50 @@
+<UserControl x:Class="AegisCleaner.Views.StorageTimelineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:scott="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource AegisCard}" Margin="0,0,0,14">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="Storage Timeline" Style="{StaticResource SectionTitleText}" />
+                    <TextBlock Text="{Binding Summary}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                    <TextBlock Text="{Binding ReportStatus}" Foreground="{StaticResource AccentBrush}" FontSize="12" Margin="0,6,0,0" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Content="Capture Snapshot" Command="{Binding CaptureSnapshotCommand}" Margin="0,0,10,0" />
+                    <Button Content="Export Growth Report" Command="{Binding ExportReportCommand}" Style="{StaticResource SecondaryButton}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="260" />
+                <RowDefinition Height="14" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource AegisCard}">
+                <StackPanel>
+                    <TextBlock Text="Growth Graph" Style="{StaticResource SectionTitleText}" Margin="0,0,0,10" />
+                    <scott:WpfPlot x:Name="TimelinePlot" Height="205" />
+                </StackPanel>
+            </Border>
+
+            <DataGrid Grid.Row="2" ItemsSource="{Binding Points}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Time" Binding="{Binding Timestamp, StringFormat={}{0:g}}" Width="160" />
+                    <DataGridTextColumn Header="Disk Used" Binding="{Binding DiskUsedBytes, Converter={StaticResource ByteSizeConverter}}" Width="120" />
+                    <DataGridTextColumn Header="Recoverable" Binding="{Binding RecoverableBytes, Converter={StaticResource ByteSizeConverter}}" Width="120" />
+                    <DataGridTextColumn Header="Cache" Binding="{Binding CacheBytes, Converter={StaticResource ByteSizeConverter}}" Width="120" />
+                    <DataGridTextColumn Header="Largest Folder" Binding="{Binding LargestFolderBytes, Converter={StaticResource ByteSizeConverter}}" Width="130" />
+                    <DataGridTextColumn Header="Cleanup Moved" Binding="{Binding CleanupMovedBytes, Converter={StaticResource ByteSizeConverter}}" Width="130" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</UserControl>

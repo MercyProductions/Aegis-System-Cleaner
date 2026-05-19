@@ -1,0 +1,72 @@
+<UserControl x:Class="AegisCleaner.Views.DeepUninstallerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:components="clr-namespace:AegisCleaner.Components">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="420" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource AegisCard}" Margin="0,0,14,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Installed Applications" Style="{StaticResource SectionTitleText}" />
+                    <TextBlock Text="{Binding AppSummary}" Style="{StaticResource MutedText}" Margin="0,6,0,12" />
+                    <Button Content="Reload Apps" Command="{Binding LoadAppsCommand}" Style="{StaticResource SecondaryButton}" />
+                </StackPanel>
+                <ListBox Grid.Row="1" Margin="0,14,0,0" ItemsSource="{Binding Apps}" SelectedItem="{Binding SelectedApp, Mode=TwoWay}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <components:AppRow />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource AegisCard}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{Binding SelectedApp.Name, TargetNullValue=Select an application}" FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding SelectedApp.Publisher}" Style="{StaticResource MutedText}" Margin="0,4,0,12" />
+                    <WrapPanel>
+                        <Button Content="Prepare Uninstall Plan" Command="{Binding RecordUninstallPlanCommand}" Margin="0,0,10,0" />
+                        <Button Content="Leftover Analysis" Command="{Binding AnalyzeSelectedCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                        <Button Content="Export Report" Command="{Binding ExportReportCommand}" Style="{StaticResource SecondaryButton}" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding ReportStatus}" Foreground="{StaticResource AccentBrush}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+
+            <DataGrid Grid.Row="1" ItemsSource="{Binding Leftovers}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="160" />
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="190" />
+                    <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*" />
+                    <DataGridTextColumn Header="Explanation" Binding="{Binding Explanation}" Width="260" />
+                    <DataGridTemplateColumn Header="Risk" Width="92">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <components:RiskBadge Risk="{Binding Risk}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Border Grid.Row="2" Style="{StaticResource AegisCard}" Margin="0,14,0,0">
+                <TextBlock Text="{Binding UninstallPlan}" Style="{StaticResource MutedText}" />
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,38 @@
+<UserControl x:Class="AegisCleaner.Views.DeviceHygieneScoreView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:components="clr-namespace:AegisCleaner.Components">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Border Style="{StaticResource AegisCard}" Margin="0,0,0,14">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Device Hygiene Score" Style="{StaticResource SectionTitleText}" />
+                        <TextBlock Text="{Binding Score.Summary}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                    </StackPanel>
+                    <Button Content="Refresh Scores" Command="{Binding RefreshCommand}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+            <ItemsControl ItemsSource="{Binding Metrics}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <components:MetricCard Margin="0,0,12,12" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="Recommendations" Style="{StaticResource SectionTitleText}" Margin="0,8,0,10" />
+            <ItemsControl ItemsSource="{Binding Recommendations}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <components:RecommendationCard Margin="0,0,0,10" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

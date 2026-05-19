@@ -1,0 +1,9 @@
+bin/
+obj/
+src/**/bin/
+src/**/obj/
+*.user
+*.suo
+*.sqlite
+*.db
+publish/

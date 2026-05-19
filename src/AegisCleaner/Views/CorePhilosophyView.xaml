@@ -1,0 +1,20 @@
+<UserControl x:Class="AegisCleaner.Views.CorePhilosophyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:components="clr-namespace:AegisCleaner.Components">
+    <DataGrid ItemsSource="{Binding Guardrails}">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Principle" Binding="{Binding Principle}" Width="190" />
+            <DataGridTextColumn Header="Protects against" Binding="{Binding ProtectsAgainst}" Width="230" />
+            <DataGridTextColumn Header="Enforcement" Binding="{Binding Enforcement}" Width="*" />
+            <DataGridTextColumn Header="Verification" Binding="{Binding Verification}" Width="330" />
+            <DataGridTemplateColumn Header="Risk" Width="92">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <components:RiskBadge Risk="{Binding RiskIfViolated}" />
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+        </DataGrid.Columns>
+    </DataGrid>
+</UserControl>

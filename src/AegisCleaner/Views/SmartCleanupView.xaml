@@ -1,0 +1,88 @@
+<UserControl x:Class="AegisCleaner.Views.SmartCleanupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:components="clr-namespace:AegisCleaner.Components">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource AegisCard}" Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Recoverable Space" Style="{StaticResource KickerText}" />
+                    <TextBlock Text="{Binding TotalRecoverable}" FontSize="32" FontWeight="SemiBold" />
+                    <TextBlock Text="Safe defaults are selected. Medium and high risk categories are review-first." Style="{StaticResource MutedText}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Scan" Command="{Binding ScanCommand}" Margin="0,0,10,0" />
+                    <Button Content="Dry Run" Command="{Binding DryRunCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                    <Button Content="Cleanup Selected" Click="CleanupSelectedClick" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                    <Button Content="Export Report" Command="{Binding ExportReportCommand}" Style="{StaticResource SecondaryButton}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.05*" />
+                <ColumnDefinition Width="0.95*" />
+            </Grid.ColumnDefinitions>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ListBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <components:CleanupCategoryCard />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ScrollViewer>
+            <Border Grid.Column="1" Style="{StaticResource AegisCard}" Margin="14,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Exact File Preview" Style="{StaticResource SectionTitleText}" />
+                        <TextBlock Text="{Binding SelectedCategory.ValidationSummary}" Style="{StaticResource MutedText}" Margin="0,6,0,10" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource AegisCard}" Padding="12" Margin="0,0,8,0">
+                                <TextBlock Text="{Binding BeforeCleanup}" />
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource AegisCard}" Padding="12" Margin="8,0,0,0">
+                                <TextBlock Text="{Binding AfterCleanup}" />
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding CategoryPreviewFiles}" Margin="0,14,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="File" Binding="{Binding Path}" Width="*" />
+                            <DataGridTextColumn Header="Size" Binding="{Binding Bytes, Converter={StaticResource ByteSizeConverter}}" Width="90" />
+                            <DataGridTextColumn Header="Modified" Binding="{Binding LastWriteTime}" Width="130" />
+                            <DataGridTextColumn Header="Decision" Binding="{Binding SafetyDecision}" Width="180" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Style="{StaticResource AegisCard}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="Execution Log" Style="{StaticResource SectionTitleText}" />
+                <TextBlock Text="{Binding ExecutionLog}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                <TextBlock Text="{Binding ReportStatus}" Foreground="{StaticResource AccentBrush}" Margin="0,8,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

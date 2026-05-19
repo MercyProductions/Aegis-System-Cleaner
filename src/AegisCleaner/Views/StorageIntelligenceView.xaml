@@ -1,0 +1,107 @@
+<UserControl x:Class="AegisCleaner.Views.StorageIntelligenceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:components="clr-namespace:AegisCleaner.Components"
+             xmlns:scott="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource AegisCard}" Margin="0,0,0,14">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="Storage Intelligence" Style="{StaticResource SectionTitleText}" />
+                    <TextBlock Text="{Binding StorageSummary}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Content="Analyze Storage" Command="{Binding AnalyzeCommand}" Margin="0,0,10,0" />
+                    <Button Content="Export Report" Command="{Binding ExportReportCommand}" Style="{StaticResource SecondaryButton}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.15*" />
+                <ColumnDefinition Width="0.85*" />
+            </Grid.ColumnDefinitions>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Style="{StaticResource AegisCard}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Disk Usage Graph" Style="{StaticResource SectionTitleText}" Margin="0,0,0,10" />
+                            <scott:WpfPlot x:Name="DiskPlot" Height="220" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Largest Folders" Style="{StaticResource SectionTitleText}" Margin="0,0,0,10" />
+                    <DataGrid ItemsSource="{Binding LargestFolders}" Height="260" Margin="0,0,0,14">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Folder" Binding="{Binding Name}" Width="180" />
+                            <DataGridTextColumn Header="Size" Binding="{Binding Bytes, Converter={StaticResource ByteSizeConverter}}" Width="100" />
+                            <DataGridTextColumn Header="Files" Binding="{Binding FileCount}" Width="80" />
+                            <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Text="Largest Files" Style="{StaticResource SectionTitleText}" Margin="0,0,0,10" />
+                    <DataGrid ItemsSource="{Binding LargeFiles}" Height="300">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="210" />
+                            <DataGridTextColumn Header="Type" Binding="{Binding Kind}" Width="70" />
+                            <DataGridTextColumn Header="Size" Binding="{Binding Bytes, Converter={StaticResource ByteSizeConverter}}" Width="100" />
+                            <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer Grid.Column="1" Margin="14,0,0,0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Treemap" Style="{StaticResource SectionTitleText}" Margin="0,0,0,10" />
+                    <components:StorageTreemap DataContext="{Binding DriveSlices}" />
+                    <TextBlock Text="Recommendations" Style="{StaticResource SectionTitleText}" Margin="0,12,0,10" />
+                    <TextBlock Text="{Binding ReportStatus}" Foreground="{StaticResource AccentBrush}" Margin="0,0,0,10" />
+                    <ItemsControl ItemsSource="{Binding Recommendations}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <components:RecommendationCard />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Duplicate Groups" Style="{StaticResource SectionTitleText}" Margin="0,12,0,10" />
+                    <ItemsControl ItemsSource="{Binding DuplicateGroups}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource AegisCard}" Margin="0,0,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding RecoverableBytes, Converter={StaticResource ByteSizeConverter}, StringFormat=Recoverable review: {0}}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Files.Count, StringFormat={}{0} matching files}" Style="{StaticResource MutedText}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Old Installers" Style="{StaticResource SectionTitleText}" Margin="0,12,0,10" />
+                    <DataGrid ItemsSource="{Binding OldInstallers}" Height="210">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Installer" Binding="{Binding Name}" Width="170" />
+                            <DataGridTextColumn Header="Size" Binding="{Binding Bytes, Converter={StaticResource ByteSizeConverter}}" Width="90" />
+                            <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Text="Game Launcher Caches" Style="{StaticResource SectionTitleText}" Margin="0,12,0,10" />
+                    <DataGrid ItemsSource="{Binding GameLauncherCaches}" Height="180">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Cache" Binding="{Binding Name}" Width="160" />
+                            <DataGridTextColumn Header="Size" Binding="{Binding Bytes, Converter={StaticResource ByteSizeConverter}}" Width="90" />
+                            <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

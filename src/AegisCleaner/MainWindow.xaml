@@ -1,0 +1,313 @@
+<Window x:Class="AegisCleaner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:AegisCleaner.Views"
+        xmlns:vm="clr-namespace:AegisCleaner.ViewModels"
+        Title="Aegis System Cleaner"
+        Width="1440"
+        Height="900"
+        MinWidth="1180"
+        MinHeight="760"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBackgroundBrush}">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DeviceStateViewModel}">
+            <views:DeviceStateView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DeviceHygieneScoreViewModel}">
+            <views:DeviceHygieneScoreView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PredictiveMaintenanceViewModel}">
+            <views:PredictiveMaintenanceView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CorrelationEngineViewModel}">
+            <views:CorrelationEngineView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SmartCleanupViewModel}">
+            <views:SmartCleanupView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CleanupSimulationViewModel}">
+            <views:CleanupSimulationView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CleanupSafetyVerificationViewModel}">
+            <views:CleanupSafetyVerificationView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CleanupIntelligenceViewModel}">
+            <views:CleanupIntelligenceView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AdaptiveCleanupIntelligenceViewModel}">
+            <views:AdaptiveCleanupIntelligenceView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DeepUninstallerViewModel}">
+            <views:DeepUninstallerView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AppLifecycleViewModel}">
+            <views:AppLifecycleView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AppHygieneProfilesViewModel}">
+            <views:AppHygieneProfilesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AppBloatViewModel}">
+            <views:AppBloatView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AppRelationshipMapViewModel}">
+            <views:AppRelationshipMapView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DeepDependencyMapViewModel}">
+            <views:DeepDependencyMapView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ResidualIntelligenceViewModel}">
+            <views:ResidualIntelligenceView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StartupManagerViewModel}">
+            <views:StartupManagerView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ServicesAnalyzerViewModel}">
+            <views:ServicesAnalyzerView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StorageIntelligenceViewModel}">
+            <views:StorageIntelligenceView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AdvancedStorageViewModel}">
+            <views:AdvancedStorageView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StorageTimelineViewModel}">
+            <views:StorageTimelineView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LongTermTrendsViewModel}">
+            <views:LongTermTrendsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MaintenanceTimelineViewModel}">
+            <views:MaintenanceTimelineView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProfessionalVisualizationsViewModel}">
+            <views:ProfessionalVisualizationsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DuplicateFinderViewModel}">
+            <views:DuplicateFinderView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LargeFileAnalyzerViewModel}">
+            <views:LargeFileAnalyzerView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SpecializedCleanupProfilesViewModel}">
+            <views:SpecializedCleanupProfilesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RepairToolsViewModel}">
+            <views:RepairToolsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InstallMonitorViewModel}">
+            <views:InstallMonitorView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InstallationTrackingViewModel}">
+            <views:InstallationTrackingView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RealTimeHygieneMonitorViewModel}">
+            <views:RealTimeHygieneMonitorView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SmartWatcherViewModel}">
+            <views:SmartWatcherView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HistoryRollbackViewModel}">
+            <views:HistoryRollbackView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TestModeViewModel}">
+            <views:TestModeView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MaintenanceProfilesViewModel}">
+            <views:MaintenanceProfilesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EnvironmentProfilesViewModel}">
+            <views:EnvironmentProfilesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AutomationCenterViewModel}">
+            <views:AutomationCenterView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AdvancedAutomationStudioViewModel}">
+            <views:AdvancedAutomationStudioView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PlatformArchitectureViewModel}">
+            <views:PlatformArchitectureView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EventStreamViewModel}">
+            <views:EventStreamView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UnifiedDataLayerViewModel}">
+            <views:UnifiedDataLayerView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReliabilityEngineeringViewModel}">
+            <views:ReliabilityEngineeringView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PerformanceConstraintsViewModel}">
+            <views:PerformanceConstraintsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TechnicianFeaturesViewModel}">
+            <views:TechnicianFeaturesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CorePhilosophyViewModel}">
+            <views:CorePhilosophyView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MaintenancePacksViewModel}">
+            <views:MaintenancePacksView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RulesMarketplaceViewModel}">
+            <views:RulesMarketplaceView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LocalAiExplanationViewModel}">
+            <views:LocalAiExplanationView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StabilityFocusViewModel}">
+            <views:StabilityFocusView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TestCoverageMatrixViewModel}">
+            <views:TestCoverageMatrixView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PerformanceEfficiencyViewModel}">
+            <views:PerformanceEfficiencyView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TrustCenterViewModel}">
+            <views:TrustCenterView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:VisualizationExpansionViewModel}">
+            <views:VisualizationExpansionView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PortableToolkitViewModel}">
+            <views:PortableToolkitView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PluginArchitectureViewModel}">
+            <views:PluginArchitectureView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CrossAegisIntegrationViewModel}">
+            <views:CrossAegisIntegrationView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ModuleWorkspaceViewModel}">
+            <views:ModuleWorkspaceView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="0,0,1,0">
+            <Grid Margin="22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="44" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="38" Height="38" CornerRadius="8" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" Background="#132236">
+                            <TextBlock Text="A" FontSize="22" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="AEGIS" Style="{StaticResource KickerText}" />
+                            <TextBlock Text="System Cleaner" FontSize="21" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="Professional Windows hygiene, storage intelligence, and rollback-safe maintenance."
+                               Style="{StaticResource MutedText}"
+                               Margin="0,16,0,22" />
+                    <Button Content="Run Deep Scan" Command="{Binding RunDeepScanCommand}" />
+                </StackPanel>
+
+                <ListBox Grid.Row="1"
+                         Margin="0,22,0,0"
+                         ItemsSource="{Binding NavigationItems}"
+                         SelectedItem="{Binding CurrentNavigation, Mode=TwoWay}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="36" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="27" Height="27" CornerRadius="6" Background="#152337" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1">
+                                    <TextBlock Text="{Binding Glyph}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                                </Border>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Group}" Style="{StaticResource MutedText}" FontSize="11" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <Border Grid.Row="2" Style="{StaticResource AegisCard}" Margin="0,18,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Safety posture" FontWeight="SemiBold" />
+                        <TextBlock Text="No fake issue counts. No silent deletion. User content protected. Rollback logs enabled."
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Margin="0,0,0,22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="{Binding CurrentViewModel.Title}" Style="{StaticResource PageTitleText}" />
+                    <TextBlock Text="{Binding CurrentViewModel.Subtitle}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                </StackPanel>
+                <Border Grid.Column="1" Style="{StaticResource AegisCard}" Padding="12,8" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Status}" Style="{StaticResource MutedText}" />
+                </Border>
+            </Grid>
+
+            <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}">
+                <ContentControl.RenderTransform>
+                    <TranslateTransform />
+                </ContentControl.RenderTransform>
+                <ContentControl.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.22" />
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="8" To="0" Duration="0:0:0.22" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </ContentControl.Triggers>
+            </ContentControl>
+
+            <StackPanel Grid.Row="2" Margin="0,16,0,0">
+                <ProgressBar Height="4" Minimum="0" Maximum="100" Value="{Binding ProgressValue}" />
+                <TextBlock Text="{Binding ProgressText}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.ColumnSpan="2"
+                Background="#D8070A0F"
+                Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Border Style="{StaticResource AegisCard}" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Aegis is working" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding ProgressText}" Style="{StaticResource MutedText}" TextAlignment="Center" Margin="0,8,0,18" />
+                    <ProgressBar Height="6" Minimum="0" Maximum="100" Value="{Binding ProgressValue}" />
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</Window>

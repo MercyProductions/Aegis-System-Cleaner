@@ -1,0 +1,20 @@
+<UserControl x:Class="AegisCleaner.Components.HealthScoreRing"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <Grid Width="174" Height="174">
+        <Ellipse Stroke="#1C2B3D" StrokeThickness="12" />
+        <Ellipse Stroke="{StaticResource AccentBrush}"
+                 StrokeThickness="12"
+                 StrokeDashArray="4 1.25"
+                 RenderTransformOrigin="0.5,0.5">
+            <Ellipse.RenderTransform>
+                <RotateTransform Angle="-92" />
+            </Ellipse.RenderTransform>
+        </Ellipse>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Score, ElementName=Root}" FontSize="48" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <TextBlock Text="HEALTH" Style="{StaticResource KickerText}" HorizontalAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Aegis.Core/Aegis.Core.csproj" />
+    <Project Path="src/Aegis.Cleanup/Aegis.Cleanup.csproj" />
+    <Project Path="src/Aegis.Storage/Aegis.Storage.csproj" />
+    <Project Path="src/Aegis.Software/Aegis.Software.csproj" />
+    <Project Path="src/Aegis.Automation/Aegis.Automation.csproj" />
+    <Project Path="src/Aegis.Diagnostics/Aegis.Diagnostics.csproj" />
+    <Project Path="src/Aegis.Rollback/Aegis.Rollback.csproj" />
+    <Project Path="src/Aegis.Packs/Aegis.Packs.csproj" />
+    <Project Path="src/AegisCleaner/AegisCleaner.csproj" />
+  </Folder>
+</Solution>

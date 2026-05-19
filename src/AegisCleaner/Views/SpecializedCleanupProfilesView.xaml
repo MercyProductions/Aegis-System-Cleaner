@@ -1,0 +1,33 @@
+<UserControl x:Class="AegisCleaner.Views.SpecializedCleanupProfilesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="14" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+            <TextBlock Text="Developer Cleanup Profiles" Style="{StaticResource SectionTitleText}" Margin="0,0,0,10" />
+            <DataGrid ItemsSource="{Binding DeveloperTargets}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Target" Binding="{Binding Name}" Width="160" />
+                    <DataGridTextColumn Header="Size" Binding="{Binding Bytes, Converter={StaticResource ByteSizeConverter}}" Width="100" />
+                    <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="*" />
+                    <DataGridTextColumn Header="Recommendation" Binding="{Binding Recommendation}" Width="230" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+            <TextBlock Text="Gaming Cleanup Profiles" Style="{StaticResource SectionTitleText}" Margin="0,0,0,10" />
+            <DataGrid ItemsSource="{Binding GamingTargets}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Target" Binding="{Binding Name}" Width="160" />
+                    <DataGridTextColumn Header="Size" Binding="{Binding Bytes, Converter={StaticResource ByteSizeConverter}}" Width="100" />
+                    <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="*" />
+                    <DataGridTextColumn Header="Recommendation" Binding="{Binding Recommendation}" Width="230" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</UserControl>

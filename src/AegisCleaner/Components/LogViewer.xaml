@@ -1,0 +1,11 @@
+<UserControl x:Class="AegisCleaner.Components.LogViewer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <TextBox Text="{Binding}"
+             Style="{StaticResource AegisInput}"
+             IsReadOnly="True"
+             AcceptsReturn="True"
+             TextWrapping="Wrap"
+             VerticalScrollBarVisibility="Auto"
+             MinHeight="170" />
+</UserControl>

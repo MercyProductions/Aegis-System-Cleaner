@@ -1,0 +1,37 @@
+<UserControl x:Class="AegisCleaner.Views.RealTimeHygieneMonitorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:components="clr-namespace:AegisCleaner.Components">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Style="{StaticResource AegisCard}" Margin="0,0,0,14">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="Real-Time Hygiene Monitoring" Style="{StaticResource SectionTitleText}" />
+                    <TextBlock Text="{Binding Summary}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                </StackPanel>
+                <Button Content="Scan Now" Command="{Binding ScanCommand}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Signals}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Time" Binding="{Binding Timestamp, StringFormat={}{0:g}}" Width="150" />
+                <DataGridTextColumn Header="Watch Area" Binding="{Binding WatchArea}" Width="180" />
+                <DataGridTextColumn Header="Signal" Binding="{Binding Signal}" Width="230" />
+                <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="260" />
+                <DataGridTextColumn Header="Suggested Response" Binding="{Binding SuggestedResponse}" Width="240" />
+                <DataGridTextColumn Header="Evidence" Binding="{Binding Evidence}" Width="*" />
+                <DataGridTemplateColumn Header="Risk" Width="92">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <components:RiskBadge Risk="{Binding Risk}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
